@@ -285,6 +285,14 @@
       font-size: 12px;
     }
 
+    .post-menu {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-size: 12px;
+    }
+
     .post-media {
       position: relative;
       width: 100%;
@@ -516,6 +524,13 @@
     }
 
     /* DM Messages */
+    .dm-status {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
     .dm-messages {
       flex: 1;
       overflow-y: auto;
@@ -529,15 +544,29 @@
       padding: 8px 12px;
       border-radius: 14px;
       background: var(--hover);
-      max-width: 85%;
+      max-width: 88%;
       word-break: break-word;
     }
 
-    .dm-status {
-      font-size: 11.5px;
+    .dm-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .dm-actions {
+      display: flex;
+      gap: 6px;
+      font-size: 11px;
       color: var(--text-secondary);
-      padding: 6px 14px;
-      border-bottom: 1px solid var(--border);
+    }
+
+    .dm-edited {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-left: 4px;
     }
 
     /* Story Viewer */
@@ -820,7 +849,10 @@
               <span>${post.username}</span>
               <span class="post-time">• ${post.time}</span>
             </div>
-            <button onclick="deletePost('${post.id}')" title="삭제" style="color:var(--text-secondary);font-size:18px;">•••</button>
+            <div class="post-menu">
+              <button type="button" onclick="editPost('${post.id}')">수정</button>
+              <button type="button" onclick="deletePost('${post.id}')" title="삭제">삭제</button>
+            </div>
           </div>
           <div class="post-media" ondblclick="doubleTapLike('${post.id}')">
             <img src="${post.image}" style="filter:${post.filter || "none"};" alt="게시물" />
@@ -860,6 +892,18 @@
           </form>
         </article>
       `).join("");
+    }
+
+    function editPost(id) {
+      const p = posts.find(x => x.id === id);
+      if (!p) return;
+      const next = prompt("수정할 문구를 입력해줘:", p.caption);
+      if (next === null) return;
+      const trimmed = next.trim();
+      if (!trimmed) return;
+      p.caption = trimmed;
+      savePosts();
+      renderFeed();
     }
 
     function toggleLike(id) {
@@ -1029,7 +1073,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getFirestore, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp
+      getFirestore, collection, addDoc, doc, updateDoc, deleteDoc, query, limit, onSnapshot, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -1040,7 +1084,7 @@
       messagingSenderId: "921457482258",
       appId: "1:921457482258:web:1aa35cc68fd8822ccd96cb",
       measurementId: "G-KV1ZZ1K6XE"
-    }; //[span_1](start_span)[span_1](end_span)
+    };
 
     const statusEl = document.getElementById("dmStatus");
     const dmMessages = document.getElementById("dmMessages");
@@ -1048,45 +1092,105 @@
     const dmNick = document.getElementById("dmNick");
     const dmInput = document.getElementById("dmInput");
 
-    try {
-      const app = initializeApp(firebaseConfig);
-      const db = getFirestore(app);
-      const msgCol = collection(db, "clonegram_messages");
+    const messageCache = new Map();
 
-      const q = query(msgCol, orderBy("createdAt", "asc"), limit(100));
-      onSnapshot(q, (snapshot) => {
-        statusEl.textContent = "실시간 연결됨 (clom-e83c1)"; //[span_2](start_span)[span_2](end_span)
-        dmMessages.innerHTML = "";
-        snapshot.forEach((doc) => {
-          const { user, text } = doc.data();
-          const row = document.createElement("div");
-          row.className = "dm-bubble";
-          row.innerHTML = `<strong>${escapeHtml(user || "익명")}</strong><br>${escapeHtml(text || "")}`;
-          dmMessages.appendChild(row);
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const msgCol = collection(db, "clonegram_messages");
+
+    window.editDmMessage = async (id) => {
+      const current = messageCache.get(id);
+      const next = prompt("수정할 메시지를 입력해줘:", current?.text || "");
+      if (next === null) return;
+      const trimmed = next.trim();
+      if (!trimmed) return;
+      try {
+        await updateDoc(doc(db, "clonegram_messages", id), {
+          text: trimmed,
+          edited: true,
+          editedAt: serverTimestamp()
         });
-        dmMessages.scrollTop = dmMessages.scrollHeight;
-      }, (err) => {
-        statusEl.textContent = "Firestore DB를 먼저 만들어줘 (규칙/생성 확인 필요)";
+      } catch (err) {
+        statusEl.textContent = "수정 실패: Firestore 규칙/권한을 확인해줘.";
         console.error(err);
+      }
+    };
+
+    window.deleteDmMessage = async (id) => {
+      if (!confirm("이 메시지를 삭제할까요?")) return;
+      try {
+        await deleteDoc(doc(db, "clonegram_messages", id));
+      } catch (err) {
+        statusEl.textContent = "삭제 실패: Firestore 규칙/권한을 확인해줘.";
+        console.error(err);
+      }
+    };
+
+    const q = query(msgCol, limit(100));
+    onSnapshot(q, (snapshot) => {
+      statusEl.textContent = "실시간 연결됨 (clom-e83c1)";
+      messageCache.clear();
+      const rows = [];
+
+      snapshot.forEach((d) => {
+        const data = d.data();
+        const ts = data.createdAt?.toMillis ? data.createdAt.toMillis() : Date.now();
+        const item = {
+          id: d.id,
+          user: data.user || "익명",
+          text: data.text || "",
+          edited: Boolean(data.edited),
+          ts
+        };
+        messageCache.set(d.id, item);
+        rows.push(item);
       });
 
-      dmForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const user = dmNick.value.trim() || "익명";
-        const text = dmInput.value.trim();
-        if (!text) return;
-        dmInput.value = "";
-        try {
-          await addDoc(msgCol, { user, text, createdAt: serverTimestamp() });
-        } catch (err) {
-          statusEl.textContent = "전송 실패: Firestore 데이터베이스 생성/규칙을 확인해줘.";
-          console.error(err);
-        }
+      rows.sort((a, b) => a.ts - b.ts);
+
+      dmMessages.innerHTML = "";
+      rows.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "dm-bubble";
+        row.innerHTML = `
+          <div class="dm-meta">
+            <div>
+              <strong>${escapeHtml(item.user)}</strong>
+              ${item.edited ? `<span class="dm-edited">(수정됨)</span>` : ""}
+            </div>
+            <div class="dm-actions">
+              <button type="button" onclick="editDmMessage('${item.id}')">수정</button>
+              <button type="button" onclick="deleteDmMessage('${item.id}')">삭제</button>
+            </div>
+          </div>
+          <div>${escapeHtml(item.text)}</div>
+        `;
+        dmMessages.appendChild(row);
       });
-    } catch (err) {
-      statusEl.textContent = "Firebase 초기화 오류";
+      dmMessages.scrollTop = dmMessages.scrollHeight;
+    }, (err) => {
+      statusEl.textContent = "Firestore DB 연결/규칙 확인 필요";
       console.error(err);
-    }
+    });
+
+    dmForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const user = dmNick.value.trim() || "익명";
+      const text = dmInput.value.trim();
+      if (!text) return;
+      dmInput.value = "";
+      try {
+        await addDoc(msgCol, {
+          user,
+          text,
+          edited: false,
+          createdAt: serverTimestamp()
+        });
+      } catch (err) {
+        statusEl.textContent = "전송 실패: Firestore 데이터베이스 생성/규칙을 확인해줘.";
+        console.error(err);
+      }
+    });
   </script>
 </body>
 </html>
