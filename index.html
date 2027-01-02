@@ -53,6 +53,13 @@
       padding: 12px; display: flex; flex-direction: column; z-index: 50;
     }
     .brand-slot { padding: 20px 12px 24px; display: flex; align-items: center; gap: 10px; }
+    .brand-logo-img {
+      height: 32px;
+      width: auto;
+      max-width: 160px;
+      object-fit: contain;
+      display: block;
+    }
     .brand-logo-text { font-family: Georgia, serif; font-style: italic; font-weight: 700; font-size: 24px; }
     .nav-list { display: flex; flex-direction: column; gap: 4px; flex: 1; }
     .nav-item {
@@ -98,10 +105,6 @@
     .post-avatar {
       width: 32px; height: 32px; border-radius: 50%; background: var(--hover);
       display: grid; place-items: center; font-weight: 700; font-size: 12px; border: 1px solid var(--border);
-    }
-    .post-badge {
-      font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px;
-      background: var(--accent); color: #fff; margin-left: 4px;
     }
     .post-menu { display: flex; gap: 8px; font-size: 12px; color: var(--text-secondary); }
     .post-media { position: relative; background: #000; cursor: pointer; }
@@ -163,6 +166,7 @@
       background: var(--accent); color: #fff; padding: 10px 14px;
       border-radius: 8px; font-weight: 600; width: 100%;
     }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-secondary {
       background: var(--hover); padding: 8px 12px; border-radius: 8px; font-weight: 600; font-size: 12.5px;
     }
@@ -210,7 +214,13 @@
   <div class="app">
     <aside class="sidebar">
       <div class="brand-slot">
-        <span class="brand-logo-text">CloneGram</span>
+        <img
+          src="logo.png"
+          alt="CloneGram"
+          class="brand-logo-img"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"
+        />
+        <span class="brand-logo-text" style="display:none;">CloneGram</span>
       </div>
       <nav class="nav-list">
         <button class="nav-item active" onclick="scrollToTop()">
@@ -244,7 +254,16 @@
     </aside>
 
     <header class="mobile-header">
-      <span class="brand-logo-text">CloneGram</span>
+      <div class="brand-slot" style="padding:0;">
+        <img
+          src="logo.png"
+          alt="CloneGram"
+          class="brand-logo-img"
+          style="height:26px;"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"
+        />
+        <span class="brand-logo-text" style="display:none; font-size:20px;">CloneGram</span>
+      </div>
       <div class="mobile-actions">
         <button onclick="openAuthModal()" title="로그인">👤</button>
         <button onclick="openDM()" title="DM">✉️</button>
@@ -294,7 +313,7 @@
     </div>
   </div>
 
-  <!-- Upload Modal (사진 선택 사항!) -->
+  <!-- Upload Modal -->
   <div class="modal-overlay" id="uploadModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -437,7 +456,7 @@
       signInWithPopup, GoogleAuthProvider, FacebookAuthProvider, GithubAuthProvider
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
-      getFirestore, collection, addDoc, doc, setDoc, getDoc, updateDoc, deleteDoc,
+      getFirestore, collection, addDoc, doc, updateDoc, deleteDoc,
       query, limit, onSnapshot, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -478,31 +497,6 @@
     function isOwner(uid) {
       return Boolean(currentUser && uid && currentUser.uid === uid);
     }
-
-    // 클론그램 알파 버전 오픈 공지 게시물 자동 생성 (없을 때만 1회)
-    async function ensureAlphaNoticePost() {
-      try {
-        const ref = doc(db, "clonegram_posts", "alpha_launch_notice");
-        const snap = await getDoc(ref);
-        if (!snap.exists()) {
-          await setDoc(ref, {
-            uid: "system",
-            author: "CloneGram 공식",
-            isOfficial: true,
-            image: "",
-            filter: "none",
-            caption: "안녕하세요! 클론그램(CloneGram) 알파 버전이 열렸습니다 🎉\n이제 사진 없이 글만 올려도 되고, 좋아요 · 댓글 · 공유 기능을 자유롭게 사용해 보세요!",
-            likes: [],
-            comments: [],
-            edited: false,
-            createdAt: serverTimestamp()
-          });
-        }
-      } catch (e) {
-        console.warn("공지 게시물 초기화 스킵:", e.message);
-      }
-    }
-    ensureAlphaNoticePost();
 
     onAuthStateChanged(auth, (user) => {
       currentUser = user;
@@ -603,7 +597,6 @@
               <div class="post-user">
                 <div class="post-avatar">${escapeHtml(p.author.slice(0, 2))}</div>
                 <span>${escapeHtml(p.author)}</span>
-                ${p.isOfficial ? `<span class="post-badge">공식</span>` : ""}
               </div>
               <div class="post-menu">
                 ${owner ? `<button onclick="editPost('${p.id}')">수정</button><button onclick="deletePost('${p.id}')">삭제</button>` : ""}
@@ -658,7 +651,6 @@
           id: d.id,
           uid: data.uid || "",
           author: data.author || "익명",
-          isOfficial: Boolean(data.isOfficial),
           image: data.image || "",
           filter: data.filter || "none",
           caption: data.caption || "",
@@ -672,25 +664,48 @@
     });
 
     window.submitPost = async () => {
-      if (!currentUser) return openAuthModal();
+      if (!currentUser) {
+        closeUploadModal();
+        openAuthModal();
+        showToast("먼저 로그인해줘!");
+        return;
+      }
+
       const caption = document.getElementById("captionInput").value.trim();
       if (!selectedImageData && !caption) {
         return alert("글이나 사진 중 하나는 입력해줘!");
       }
-      await addDoc(postsCol, {
-        uid: currentUser.uid,
-        author: actorName(),
-        isOfficial: false,
-        image: selectedImageData || "",
-        filter: selectedImageData ? selectedFilter : "none",
-        caption: caption || "",
-        likes: [],
-        comments: [],
-        edited: false,
-        createdAt: serverTimestamp()
-      });
-      closeUploadModal();
-      showToast("게시물이 올라갔어!");
+
+      const btn = document.querySelector("#uploadModal .btn-primary");
+      const originalText = btn ? btn.textContent : "게시하기";
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "올리는 중...";
+      }
+
+      try {
+        await addDoc(postsCol, {
+          uid: currentUser.uid,
+          author: actorName(),
+          image: selectedImageData || "",
+          filter: selectedImageData ? selectedFilter : "none",
+          caption: caption || "",
+          likes: [],
+          comments: [],
+          edited: false,
+          createdAt: serverTimestamp()
+        });
+        closeUploadModal();
+        showToast("게시물이 올라갔어!");
+      } catch (err) {
+        console.error("게시 실패:", err);
+        alert(`게시 실패: ${err.code || err.message}`);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = originalText;
+        }
+      }
     };
 
     window.editPost = async (id) => {
