@@ -42,7 +42,7 @@
     }
     button, input, textarea { font: inherit; color: inherit; }
     button { background: none; border: none; cursor: pointer; }
-    svg { display: block; fill: currentColor; }
+    svg { display: block; }
 
     .app { display: flex; min-height: 100vh; }
 
@@ -57,6 +57,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      user-select: none;
     }
     .brand-logo-img {
       height: 52px;
@@ -94,6 +95,7 @@
       padding: 0 14px; align-items: center; justify-content: space-between; z-index: 60;
     }
     .mobile-actions { display: flex; align-items: center; gap: 14px; }
+    .mobile-actions button svg, .bottom-nav button svg { width: 23px; height: 23px; }
     .bottom-nav {
       display: none; position: fixed; bottom: 0; left: 0; right: 0; height: 52px;
       background: var(--surface); border-top: 1px solid var(--border);
@@ -135,7 +137,11 @@
     }
     .post-actions { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px 6px; }
     .actions-left { display: flex; gap: 14px; align-items: center; }
-    .action-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; }
+    .action-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 2px; border-radius: 6px; transition: transform 0.12s ease;
+    }
+    .action-btn:active { transform: scale(0.9); }
     .action-btn svg { width: 24px; height: 24px; }
     .action-btn.liked { color: var(--danger); }
     .post-body { padding: 0 14px 12px; }
@@ -163,12 +169,12 @@
     }
     .modal-overlay.open { display: flex; }
     .modal-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
       width: 100%; max-width: 440px; overflow: hidden;
     }
     .modal-header {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 16px; border-bottom: 1px solid var(--border); font-weight: 600;
+      padding: 13px 16px; border-bottom: 1px solid var(--border); font-weight: 600;
     }
     .modal-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
     .field {
@@ -179,11 +185,23 @@
       background: var(--accent); color: #fff; padding: 10px 14px;
       border-radius: 8px; font-weight: 600; width: 100%;
     }
+    .btn-primary:hover { background: var(--accent-hover); }
     .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-secondary {
       background: var(--hover); padding: 8px 12px; border-radius: 8px; font-weight: 600; font-size: 12.5px;
     }
+
+    /* Social Login Buttons */
     .oauth-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .oauth-btn {
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 8px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface); font-weight: 600; font-size: 12.5px;
+      transition: background 0.15s ease;
+    }
+    .oauth-btn:hover { background: var(--hover); }
+    .oauth-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+
     .filter-chips { display: flex; gap: 8px; overflow-x: auto; }
     .filter-chip { padding: 6px 12px; border-radius: 16px; border: 1px solid var(--border); font-size: 12px; white-space: nowrap; }
     .filter-chip.active { background: var(--text); color: var(--surface); }
@@ -226,7 +244,7 @@
 <body>
   <div class="app">
     <aside class="sidebar">
-      <div class="brand-slot">
+      <div class="brand-slot" onclick="handleBrandEgg()" title="CloneGram">
         <img
           src="logo.png"
           alt="CloneGram"
@@ -237,24 +255,20 @@
       </div>
       <nav class="nav-list">
         <button class="nav-item active" onclick="scrollToTop()">
-          <svg viewBox="0 0 24 24"><path d="M9.005 16.545a2.997 2.997 0 0 1 2.997-2.997A2.997 2.997 0 0 1 15 16.545V22h7V11.543L12 2 2 11.543V22h7.005Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9.005 16.545a2.997 2.997 0 0 1 2.997-2.997A2.997 2.997 0 0 1 15 16.545V22h7V11.543L12 2 2 11.543V22h7.005Z"/></svg>
           <span>홈</span>
         </button>
         <button class="nav-item" onclick="openDM()">
-          <svg viewBox="0 0 24 24"><line x1="22" x2="9.218" y1="3" y2="10.083" stroke="currentColor" stroke-width="2"/><polygon points="11.698 20.334 22 3.001 2 3.001 9.218 10.084 11.698 20.334" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><line x1="22" x2="9.218" y1="3" y2="10.083"/><polygon points="11.698 20.334 22 3.001 2 3.001 9.218 10.084 11.698 20.334"/></svg>
           <span>DM</span>
         </button>
         <button class="nav-item" onclick="openUploadModal()">
-          <svg viewBox="0 0 24 24"><path d="M2 12v3.45c0 2.849.698 4.005 1.606 4.944.94.909 2.098 1.608 4.946 1.608h6.896c2.848 0 4.006-.7 4.946-1.608C21.302 19.455 22 18.3 22 15.45V8.552c0-2.849-.698-4.006-1.606-4.945C19.454 2.7 18.296 2 15.448 2H8.552c-2.848 0-4.006.699-4.946 1.607C2.698 4.547 2 5.703 2 8.552Z" fill="none" stroke="currentColor" stroke-width="2"/><line x1="6.545" x2="17.455" y1="12.001" y2="12.001" stroke="currentColor" stroke-width="2"/><line x1="12.003" x2="12.003" y1="6.545" y2="17.455" stroke="currentColor" stroke-width="2"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
           <span>만들기</span>
         </button>
         <button class="nav-item" onclick="toggleTheme()">
-          <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
           <span>테마 전환</span>
-        </button>
-        <button class="nav-item" onclick="openDevModal()">
-          <span>DEV</span>
-          <span>개발자 모드</span>
         </button>
       </nav>
       <div class="user-chip">
@@ -267,7 +281,7 @@
     </aside>
 
     <header class="mobile-header">
-      <div class="brand-slot" style="padding:0; gap:8px;">
+      <div class="brand-slot" style="padding:0; gap:8px;" onclick="handleBrandEgg()">
         <img
           src="logo.png"
           alt="CloneGram"
@@ -278,11 +292,18 @@
         <span class="brand-logo-text" style="font-size:22px;">CloneGram</span>
       </div>
       <div class="mobile-actions">
-        <button onclick="openAuthModal()" title="로그인">👤</button>
-        <button onclick="openDM()" title="DM">✉️</button>
-        <button onclick="openUploadModal()" title="만들기">➕</button>
-        <button onclick="openDevModal()" title="DEV">🛠️</button>
-        <button onclick="toggleTheme()" title="테마">🌙</button>
+        <button onclick="openAuthModal()" title="로그인" aria-label="로그인">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.3 3.6-5.5 8-5.5s8 2.2 8 5.5"/></svg>
+        </button>
+        <button onclick="openDM()" title="DM" aria-label="DM">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><line x1="22" x2="9.218" y1="3" y2="10.083"/><polygon points="11.698 20.334 22 3.001 2 3.001 9.218 10.084 11.698 20.334"/></svg>
+        </button>
+        <button onclick="openUploadModal()" title="만들기" aria-label="만들기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </button>
+        <button onclick="toggleTheme()" title="테마" aria-label="테마">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+        </button>
       </div>
     </header>
 
@@ -293,10 +314,18 @@
     </main>
 
     <nav class="bottom-nav">
-      <button onclick="scrollToTop()">🏠</button>
-      <button onclick="openDM()">✉️</button>
-      <button onclick="openUploadModal()">➕</button>
-      <button onclick="openAuthModal()">👤</button>
+      <button onclick="scrollToTop()" aria-label="홈">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9.005 16.545a2.997 2.997 0 0 1 2.997-2.997A2.997 2.997 0 0 1 15 16.545V22h7V11.543L12 2 2 11.543V22h7.005Z"/></svg>
+      </button>
+      <button onclick="openDM()" aria-label="DM">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><line x1="22" x2="9.218" y1="3" y2="10.083"/><polygon points="11.698 20.334 22 3.001 2 3.001 9.218 10.084 11.698 20.334"/></svg>
+      </button>
+      <button onclick="openUploadModal()" aria-label="만들기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+      </button>
+      <button onclick="openAuthModal()" aria-label="계정">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.3 3.6-5.5 8-5.5s8 2.2 8 5.5"/></svg>
+      </button>
     </nav>
   </div>
 
@@ -309,9 +338,27 @@
       </div>
       <div class="modal-body">
         <div class="oauth-grid">
-          <button class="btn-secondary" onclick="loginProvider('google')">Google</button>
-          <button class="btn-secondary" onclick="loginProvider('facebook')">Facebook</button>
-          <button class="btn-secondary" onclick="loginProvider('github')">GitHub</button>
+          <button class="oauth-btn" onclick="loginProvider('google')">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.77-2.4 3.62v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.87Z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.94-2.91l-3.88-3.01c-1.08.72-2.45 1.16-4.06 1.16-3.12 0-5.77-2.11-6.72-4.96H1.21v3.1C3.19 21.34 7.27 24 12 24Z"/>
+              <path fill="#FBBC05" d="M5.28 14.28A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.28V6.62H1.21A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.21 5.38l4.07-3.1Z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.27 0 3.19 2.66 1.21 6.62l4.07 3.1c.95-2.85 3.6-4.97 6.72-4.97Z"/>
+            </svg>
+            <span>Google</span>
+          </button>
+          <button class="oauth-btn" onclick="loginProvider('facebook')">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#1877F2" d="M24 12a12 12 0 1 0-13.88 11.85v-8.38H7.08V12h3.04V9.36c0-3 1.79-4.66 4.53-4.66 1.31 0 2.68.23 2.68.23v2.95h-1.51c-1.49 0-1.95.92-1.95 1.87V12h3.32l-.53 3.47h-2.79v8.38A12 12 0 0 0 24 12Z"/>
+            </svg>
+            <span>Facebook</span>
+          </button>
+          <button class="oauth-btn" onclick="loginProvider('github')">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+            </svg>
+            <span>GitHub</span>
+          </button>
         </div>
         <input id="authNick" class="field" placeholder="닉네임 (선택)" />
         <input id="authEmail" class="field" type="email" placeholder="이메일" />
@@ -375,11 +422,11 @@
     </div>
   </div>
 
-  <!-- Dev Modal -->
+  <!-- Hidden Dev Modal -->
   <div class="modal-overlay" id="devModal">
     <div class="modal-card">
       <div class="modal-header">
-        <span>개발자 모드</span>
+        <span>Dev Console</span>
         <button onclick="closeDevModal()">✕</button>
       </div>
       <div class="modal-body">
@@ -398,6 +445,8 @@
     const THEME_KEY = "clonegram_theme";
     let selectedImageData = "";
     let selectedFilter = "none";
+    let brandTapCount = 0;
+    let brandTapTimer = null;
 
     function escapeHtml(str) {
       return String(str || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
@@ -416,6 +465,23 @@
       localStorage.setItem(THEME_KEY, next);
     }
     function scrollToTop() { window.scrollTo({ top: 0, behavior: "smooth" }); }
+
+    // 이스터에그: 로고 5연타 또는 Ctrl/Cmd+Shift+D
+    window.handleBrandEgg = () => {
+      brandTapCount += 1;
+      clearTimeout(brandTapTimer);
+      brandTapTimer = setTimeout(() => { brandTapCount = 0; }, 1200);
+      if (brandTapCount >= 5) {
+        brandTapCount = 0;
+        window.openDevModal?.();
+      }
+    };
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "d") {
+        e.preventDefault();
+        window.openDevModal?.();
+      }
+    });
 
     window.openAuthModal = () => document.getElementById("authModal").classList.add("open");
     window.closeAuthModal = () => document.getElementById("authModal").classList.remove("open");
@@ -568,7 +634,7 @@
 
     window.logoutUser = async () => { await signOut(auth); };
 
-    // Dev Modal
+    // Hidden Dev Modal
     window.openDevModal = () => {
       const providers = currentUser?.providerData?.map(p => p.providerId).join(", ") || (currentUser?.isAnonymous ? "anonymous" : "none");
       document.getElementById("devInfo").textContent = JSON.stringify({
@@ -624,14 +690,14 @@
             `}
             <div class="post-actions">
               <div class="actions-left">
-                <button class="action-btn ${liked ? "liked" : ""}" onclick="toggleLike('${p.id}')" title="좋아요">
-                  <span>${liked ? "❤️" : "🤍"}</span>
+                <button class="action-btn ${liked ? "liked" : ""}" onclick="toggleLike('${p.id}')" title="좋아요" aria-label="좋아요">
+                  <svg viewBox="0 0 24 24" fill="${liked ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
                 </button>
-                <button class="action-btn" onclick="focusComment('${p.id}')" title="댓글">
-                  <span>💬</span>
+                <button class="action-btn" onclick="focusComment('${p.id}')" title="댓글" aria-label="댓글">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
                 </button>
-                <button class="action-btn" onclick="sharePost('${p.id}')" title="공유">
-                  <span>🔗</span>
+                <button class="action-btn" onclick="sharePost('${p.id}')" title="공유" aria-label="공유">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><line x1="22" x2="9.218" y1="3" y2="10.083"/><polygon points="11.698 20.334 22 3.001 2 3.001 9.218 10.084 11.698 20.334"/></svg>
                 </button>
               </div>
             </div>
