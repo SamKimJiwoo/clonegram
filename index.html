@@ -35,7 +35,7 @@
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 14px;
       line-height: 1.45;
       overflow-x: hidden;
@@ -69,24 +69,41 @@
       flex-shrink: 0;
     }
     .brand-logo-text {
-      font-family: Georgia, serif;
-      font-style: italic;
-      font-weight: 700;
-      font-size: 26px;
+      font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-style: normal;
+      font-weight: 800;
+      font-size: 23px;
+      letter-spacing: -0.03em;
       line-height: 1;
     }
     .nav-list { display: flex; flex-direction: column; gap: 4px; flex: 1; }
     .nav-item {
+      position: relative;
       display: flex; align-items: center; gap: 14px; padding: 12px;
       border-radius: 8px; font-size: 15px; width: 100%; text-align: left;
     }
     .nav-item:hover { background: var(--hover); }
     .nav-item.active { font-weight: 700; }
     .nav-item svg { width: 24px; height: 24px; flex-shrink: 0; }
+    .badge {
+      margin-left: auto;
+      min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
+      background: var(--danger); color: #fff; font-size: 11px; font-weight: 700;
+      display: none; align-items: center; justify-content: center;
+    }
+    .badge.show { display: inline-flex; }
+
     .user-chip {
       border-top: 1px solid var(--border); padding-top: 12px;
       display: flex; flex-direction: column; gap: 8px; font-size: 12.5px;
     }
+    .user-row { display: flex; align-items: center; gap: 8px; }
+    .mini-avatar {
+      width: 28px; height: 28px; border-radius: 50%; background: var(--hover);
+      border: 1px solid var(--border); display: grid; place-items: center;
+      font-size: 11px; font-weight: 700; overflow: hidden; flex-shrink: 0;
+    }
+    .mini-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
     /* Mobile */
     .mobile-header {
@@ -95,7 +112,14 @@
       padding: 0 14px; align-items: center; justify-content: space-between; z-index: 60;
     }
     .mobile-actions { display: flex; align-items: center; gap: 14px; }
+    .mobile-actions button, .bottom-nav button { position: relative; }
     .mobile-actions button svg, .bottom-nav button svg { width: 23px; height: 23px; }
+    .dot-badge {
+      position: absolute; top: -3px; right: -5px; min-width: 15px; height: 15px;
+      padding: 0 4px; border-radius: 999px; background: var(--danger); color: #fff;
+      font-size: 10px; font-weight: 700; display: none; align-items: center; justify-content: center;
+    }
+    .dot-badge.show { display: inline-flex; }
     .bottom-nav {
       display: none; position: fixed; bottom: 0; left: 0; right: 0; height: 52px;
       background: var(--surface); border-top: 1px solid var(--border);
@@ -104,36 +128,50 @@
 
     /* Main */
     .main { margin-left: 244px; flex: 1; display: flex; justify-content: center; padding: 24px 16px 72px; }
-    .feed-column { width: 100%; max-width: 470px; }
+    .feed-column { width: 100%; max-width: 470px; display: flex; flex-direction: column; gap: 14px; }
+
+    /* Feed Toolbar */
+    .feed-toolbar {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .search-input {
+      width: 100%; padding: 8px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg); outline: none; font-size: 13px;
+    }
+    .tab-row { display: flex; gap: 6px; }
+    .tab-btn {
+      flex: 1; padding: 6px 10px; border-radius: 7px; font-size: 12.5px; font-weight: 600;
+      background: var(--bg); color: var(--text-secondary);
+    }
+    .tab-btn.active { background: var(--text); color: var(--surface); }
+
     .empty-box {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
       padding: 40px 20px; text-align: center; color: var(--text-secondary);
     }
 
     /* Post */
     .post {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
-      margin-bottom: 20px; overflow: hidden;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      overflow: hidden;
     }
     .post-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; }
     .post-user { display: flex; align-items: center; gap: 10px; font-weight: 600; }
     .post-avatar {
       width: 32px; height: 32px; border-radius: 50%; background: var(--hover);
-      display: grid; place-items: center; font-weight: 700; font-size: 12px; border: 1px solid var(--border);
+      display: grid; place-items: center; font-weight: 700; font-size: 12px;
+      border: 1px solid var(--border); overflow: hidden; flex-shrink: 0;
     }
+    .post-avatar img { width: 100%; height: 100%; object-fit: cover; }
     .post-menu { display: flex; gap: 8px; font-size: 12px; color: var(--text-secondary); }
     .post-media { position: relative; background: #000; cursor: pointer; }
     .post-media img { width: 100%; max-height: 560px; object-fit: cover; display: block; }
     .post-text-card {
-      padding: 28px 20px;
-      font-size: 16px;
-      font-weight: 500;
-      line-height: 1.55;
+      padding: 28px 20px; font-size: 16px; font-weight: 500; line-height: 1.55;
       background: linear-gradient(135deg, rgba(0,149,246,0.08), rgba(24,119,242,0.03));
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      white-space: pre-wrap;
-      word-break: break-word;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      white-space: pre-wrap; word-break: break-word;
     }
     .post-actions { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px 6px; }
     .actions-left { display: flex; gap: 14px; align-items: center; }
@@ -144,12 +182,20 @@
     .action-btn:active { transform: scale(0.9); }
     .action-btn svg { width: 24px; height: 24px; }
     .action-btn.liked { color: var(--danger); }
+    .action-btn.saved { color: var(--accent); }
     .post-body { padding: 0 14px 12px; }
     .likes-count { font-weight: 600; margin-bottom: 4px; }
+    .caption { white-space: pre-wrap; word-break: break-word; }
     .caption strong { margin-right: 6px; }
-    .comments-list { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
-    .comment-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .comment-actions { display: flex; gap: 6px; font-size: 11px; color: var(--text-secondary); }
+    .tag-link { color: var(--accent); cursor: pointer; }
+    .comments-list { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+    .comment-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .comment-edit-box { display: flex; gap: 6px; flex: 1; }
+    .comment-edit-input {
+      flex: 1; padding: 4px 8px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--bg); font-size: 12.5px;
+    }
+    .comment-actions { display: flex; gap: 6px; font-size: 11px; color: var(--text-secondary); flex-shrink: 0; }
     .comment-form { display: flex; gap: 10px; border-top: 1px solid var(--border); padding: 10px 14px; }
     .comment-input { flex: 1; background: none; border: none; outline: none; }
     .submit-link { color: var(--accent); font-weight: 600; }
@@ -197,7 +243,6 @@
       display: flex; align-items: center; justify-content: center; gap: 7px;
       padding: 10px 8px; border-radius: 8px; border: 1px solid var(--border);
       background: var(--surface); font-weight: 600; font-size: 12.5px;
-      transition: background 0.15s ease;
     }
     .oauth-btn:hover { background: var(--hover); }
     .oauth-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
@@ -208,7 +253,7 @@
 
     /* DM Layout */
     .dm-card { max-width: 720px; height: 580px; display: flex; flex-direction: column; }
-    .dm-body { flex: 1; display: grid; grid-template-columns: 220px 1fr; min-height: 0; }
+    .dm-body { flex: 1; display: grid; grid-template-columns: 240px 1fr; min-height: 0; }
     .dm-rooms { border-right: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; }
     .dm-room-create { padding: 8px; border-bottom: 1px solid var(--border); display: flex; gap: 6px; }
     .dm-room-list { flex: 1; overflow-y: auto; }
@@ -216,7 +261,9 @@
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
       padding: 10px 12px; border-bottom: 1px solid var(--border);
     }
-    .dm-room-item { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .dm-room-item { flex: 1; text-align: left; overflow: hidden; }
+    .dm-room-title { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dm-room-sub { font-size: 11.5px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .dm-room-row.active { background: var(--hover); font-weight: 700; }
     .dm-chat { display: flex; flex-direction: column; min-height: 0; }
     .dm-messages { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
@@ -235,9 +282,9 @@
       .sidebar { display: none; }
       .mobile-header, .bottom-nav { display: flex; }
       .main { margin-left: 0; padding: 80px 0 64px; }
-      .post, .empty-box { border-radius: 0; border-left: none; border-right: none; }
+      .feed-toolbar, .post, .empty-box { border-radius: 0; border-left: none; border-right: none; }
       .dm-body { grid-template-columns: 1fr; }
-      .dm-rooms { max-height: 150px; border-right: none; border-bottom: 1px solid var(--border); }
+      .dm-rooms { max-height: 165px; border-right: none; border-bottom: 1px solid var(--border); }
     }
   </style>
 </head>
@@ -245,12 +292,7 @@
   <div class="app">
     <aside class="sidebar">
       <div class="brand-slot" onclick="handleBrandEgg()" title="CloneGram">
-        <img
-          src="logo.png"
-          alt="CloneGram"
-          class="brand-logo-img"
-          onerror="this.style.display='none';"
-        />
+        <img src="logo.png" alt="CloneGram" class="brand-logo-img" onerror="this.style.display='none';" />
         <span class="brand-logo-text">CloneGram</span>
       </div>
       <nav class="nav-list">
@@ -261,10 +303,15 @@
         <button class="nav-item" onclick="openDM()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><line x1="22" x2="9.218" y1="3" y2="10.083"/><polygon points="11.698 20.334 22 3.001 2 3.001 9.218 10.084 11.698 20.334"/></svg>
           <span>DM</span>
+          <span class="badge" id="sidebarDmBadge">0</span>
         </button>
         <button class="nav-item" onclick="openUploadModal()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
           <span>만들기</span>
+        </button>
+        <button class="nav-item" onclick="openProfileModal()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.3 3.6-5.5 8-5.5s8 2.2 8 5.5"/></svg>
+          <span>프로필 설정</span>
         </button>
         <button class="nav-item" onclick="toggleTheme()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
@@ -272,7 +319,10 @@
         </button>
       </nav>
       <div class="user-chip">
-        <div id="authLabel">로그아웃</div>
+        <div class="user-row">
+          <div class="mini-avatar" id="sidebarAvatar">CG</div>
+          <div id="authLabel">로그아웃</div>
+        </div>
         <div style="display:flex;gap:6px;">
           <button class="btn-secondary" style="flex:1;" onclick="openAuthModal()">로그인</button>
           <button class="btn-secondary" onclick="logoutUser()">로그아웃</button>
@@ -282,21 +332,16 @@
 
     <header class="mobile-header">
       <div class="brand-slot" style="padding:0; gap:8px;" onclick="handleBrandEgg()">
-        <img
-          src="logo.png"
-          alt="CloneGram"
-          class="brand-logo-img"
-          style="height:40px; width:40px; border-radius:10px;"
-          onerror="this.style.display='none';"
-        />
-        <span class="brand-logo-text" style="font-size:22px;">CloneGram</span>
+        <img src="logo.png" alt="CloneGram" class="brand-logo-img" style="height:40px; width:40px; border-radius:10px;" onerror="this.style.display='none';" />
+        <span class="brand-logo-text" style="font-size:21px;">CloneGram</span>
       </div>
       <div class="mobile-actions">
-        <button onclick="openAuthModal()" title="로그인" aria-label="로그인">
+        <button onclick="openProfileModal()" title="프로필" aria-label="프로필">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.3 3.6-5.5 8-5.5s8 2.2 8 5.5"/></svg>
         </button>
         <button onclick="openDM()" title="DM" aria-label="DM">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><line x1="22" x2="9.218" y1="3" y2="10.083"/><polygon points="11.698 20.334 22 3.001 2 3.001 9.218 10.084 11.698 20.334"/></svg>
+          <span class="dot-badge" id="mobileDmBadge">0</span>
         </button>
         <button onclick="openUploadModal()" title="만들기" aria-label="만들기">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
@@ -309,6 +354,14 @@
 
     <main class="main">
       <div class="feed-column">
+        <div class="feed-toolbar">
+          <input id="searchInput" class="search-input" placeholder="검색 또는 #해시태그, 작성자..." oninput="setSearchQuery(this.value)" />
+          <div class="tab-row">
+            <button class="tab-btn active" data-tab="all" onclick="setFeedTab('all')">전체</button>
+            <button class="tab-btn" data-tab="saved" onclick="setFeedTab('saved')">저장됨</button>
+            <button class="tab-btn" data-tab="mine" onclick="setFeedTab('mine')">내 글</button>
+          </div>
+        </div>
         <section id="feed"></section>
       </div>
     </main>
@@ -319,6 +372,7 @@
       </button>
       <button onclick="openDM()" aria-label="DM">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><line x1="22" x2="9.218" y1="3" y2="10.083"/><polygon points="11.698 20.334 22 3.001 2 3.001 9.218 10.084 11.698 20.334"/></svg>
+        <span class="dot-badge" id="bottomDmBadge">0</span>
       </button>
       <button onclick="openUploadModal()" aria-label="만들기">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
@@ -373,6 +427,22 @@
     </div>
   </div>
 
+  <!-- Profile Modal -->
+  <div class="modal-overlay" id="profileModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span>프로필 설정</span>
+        <button onclick="closeProfileModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <input id="profileNick" class="field" placeholder="표시할 닉네임" />
+        <div style="font-size:12px;color:var(--text-secondary);">아바타 사진 (자동 압축)</div>
+        <input id="profileAvatarFile" type="file" accept="image/*" class="field" />
+        <button class="btn-primary" onclick="saveProfile()">저장</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Upload Modal -->
   <div class="modal-overlay" id="uploadModal">
     <div class="modal-card">
@@ -381,8 +451,8 @@
         <button onclick="closeUploadModal()">✕</button>
       </div>
       <div class="modal-body">
-        <textarea id="captionInput" class="field" rows="4" placeholder="무슨 생각을 하고 있나요? (사진 없이 글만 올려도 돼!)"></textarea>
-        <div style="font-size:12px;color:var(--text-secondary);">사진 첨부 (선택)</div>
+        <textarea id="captionInput" class="field" rows="4" placeholder="무슨 생각을 하고 있나요? (#태그 지원, 사진 없이도 OK)"></textarea>
+        <div style="font-size:12px;color:var(--text-secondary);">사진 첨부 (선택 · 자동 압축)</div>
         <input type="file" id="fileInput" accept="image/*" class="field" />
         <img id="uploadPreview" style="width:100%;max-height:240px;object-fit:cover;border-radius:8px;display:none;" alt="" />
         <div class="filter-chips" id="filterChips" style="display:none;">
@@ -443,13 +513,24 @@
 
   <script>
     const THEME_KEY = "clonegram_theme";
+    const SAVED_KEY = "clonegram_saved_posts";
+    const PROFILE_KEY = "clonegram_profile_meta";
+    const DM_READ_KEY = "clonegram_dm_last_seen";
+
     let selectedImageData = "";
     let selectedFilter = "none";
+    let profileAvatarDraft = "";
+    let feedTab = "all";
+    let searchQuery = "";
     let brandTapCount = 0;
     let brandTapTimer = null;
 
     function escapeHtml(str) {
       return String(str || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+    function formatCaptionWithTags(text) {
+      const safe = escapeHtml(text);
+      return safe.replace(/(#[0-9A-Za-z가-힣_]+)/g, '<span class="tag-link" onclick="applyTag(\'$1\')">$1</span>');
     }
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -464,7 +545,62 @@
       root.setAttribute("data-theme", next);
       localStorage.setItem(THEME_KEY, next);
     }
-    function scrollToTop() { window.scrollTo({ top: 0, behavior: "smooth" }); }
+    function scrollToTop() {
+      setFeedTab("all");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function getSavedSet() {
+      try { return new Set(JSON.parse(localStorage.getItem(SAVED_KEY) || "[]")); }
+      catch { return new Set(); }
+    }
+    function setSavedSet(set) {
+      localStorage.setItem(SAVED_KEY, JSON.stringify(Array.from(set)));
+    }
+    function getProfileMeta() {
+      try { return JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}"); }
+      catch { return {}; }
+    }
+    function getDmSeenMap() {
+      try { return JSON.parse(localStorage.getItem(DM_READ_KEY) || "{}"); }
+      catch { return {}; }
+    }
+    function setDmSeen(roomId, ts) {
+      const map = getDmSeenMap();
+      map[roomId] = Math.max(map[roomId] || 0, ts || Date.now());
+      localStorage.setItem(DM_READ_KEY, JSON.stringify(map));
+    }
+
+    function compressImageFile(file, maxDim = 1280, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width >= height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
 
     // 이스터에그: 로고 5연타 또는 Ctrl/Cmd+Shift+D
     window.handleBrandEgg = () => {
@@ -495,23 +631,45 @@
       selectedImageData = "";
       selectedFilter = "none";
     };
-    window.openDM = () => document.getElementById("dmModal").classList.add("open");
+    window.openProfileModal = () => {
+      const meta = getProfileMeta();
+      document.getElementById("profileNick").value = window.__currentNick || meta.nick || "";
+      profileAvatarDraft = meta.avatar || "";
+      document.getElementById("profileAvatarFile").value = "";
+      document.getElementById("profileModal").classList.add("open");
+    };
+    window.closeProfileModal = () => document.getElementById("profileModal").classList.remove("open");
+    window.openDM = () => {
+      document.getElementById("dmModal").classList.add("open");
+      window.__onDmOpen?.();
+    };
     window.closeDM = () => document.getElementById("dmModal").classList.remove("open");
     window.closeDevModal = () => document.getElementById("devModal").classList.remove("open");
 
-    document.getElementById("fileInput").addEventListener("change", (e) => {
+    document.getElementById("fileInput").addEventListener("change", async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        selectedImageData = ev.target.result;
+      try {
+        selectedImageData = await compressImageFile(file, 1280, 0.82);
         const img = document.getElementById("uploadPreview");
         img.src = selectedImageData;
         img.style.filter = selectedFilter;
         img.style.display = "block";
         document.getElementById("filterChips").style.display = "flex";
-      };
-      reader.readAsDataURL(file);
+      } catch {
+        showToast("이미지 처리에 실패했어");
+      }
+    });
+
+    document.getElementById("profileAvatarFile").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        profileAvatarDraft = await compressImageFile(file, 256, 0.85);
+        showToast("아바타 미리보기 준비됨");
+      } catch {
+        showToast("아바타 처리 실패");
+      }
     });
 
     document.getElementById("filterChips").addEventListener("click", (e) => {
@@ -522,6 +680,22 @@
       chip.classList.add("active");
       document.getElementById("uploadPreview").style.filter = selectedFilter;
     });
+
+    window.setSearchQuery = (val) => {
+      searchQuery = (val || "").trim().toLowerCase();
+      window.__rerenderFeed?.();
+    };
+    window.applyTag = (tag) => {
+      const input = document.getElementById("searchInput");
+      input.value = tag;
+      setSearchQuery(tag);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    window.setFeedTab = (tab) => {
+      feedTab = tab;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      window.__rerenderFeed?.();
+    };
 
     const savedTheme = localStorage.getItem(THEME_KEY);
     if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
@@ -559,31 +733,92 @@
     let currentUser = null;
     let currentRoomId = null;
     let unsubMessages = null;
+    let editingCommentKey = null;
+
     const postsCache = new Map();
     const roomsCache = new Map();
     const dmCache = new Map();
 
     const authLabel = document.getElementById("authLabel");
+    const sidebarAvatar = document.getElementById("sidebarAvatar");
     const authError = document.getElementById("authError");
     const dmRoomList = document.getElementById("dmRoomList");
     const dmMessages = document.getElementById("dmMessages");
 
     function actorName() {
+      const meta = getProfileMeta();
+      if (meta.nick) return meta.nick;
       if (!currentUser) return "익명";
       return currentUser.displayName || (currentUser.email ? currentUser.email.split("@")[0] : `user_${currentUser.uid.slice(0, 5)}`);
     }
-
+    function actorAvatar() {
+      return getProfileMeta().avatar || "";
+    }
     function isOwner(uid) {
       return Boolean(currentUser && uid && currentUser.uid === uid);
     }
 
+    function syncUserUi() {
+      const name = actorName();
+      const avatar = actorAvatar();
+      window.__currentNick = name;
+      authLabel.textContent = currentUser ? `${name} (${currentUser.isAnonymous ? "게스트" : "계정"})` : "로그아웃";
+      sidebarAvatar.innerHTML = avatar ? `<img src="${avatar}" alt="" />` : escapeHtml(name.slice(0, 2));
+    }
+
+    function syncDmBadges() {
+      const seenMap = getDmSeenMap();
+      let unreadRooms = 0;
+      roomsCache.forEach((r) => {
+        const lastTs = r.lastMessageAt || 0;
+        if (lastTs > (seenMap[r.id] || 0) && r.lastSenderUid !== currentUser?.uid) {
+          unreadRooms += 1;
+        }
+      });
+      const text = unreadRooms > 99 ? "99+" : String(unreadRooms);
+      [
+        document.getElementById("sidebarDmBadge"),
+        document.getElementById("mobileDmBadge"),
+        document.getElementById("bottomDmBadge")
+      ].forEach((el) => {
+        if (!el) return;
+        el.textContent = text;
+        el.classList.toggle("show", unreadRooms > 0);
+      });
+    }
+
+    window.__onDmOpen = () => {
+      if (currentRoomId) {
+        const r = roomsCache.get(currentRoomId);
+        setDmSeen(currentRoomId, r?.lastMessageAt || Date.now());
+        syncDmBadges();
+      }
+    };
+
     onAuthStateChanged(auth, (user) => {
       currentUser = user;
-      authLabel.textContent = user ? `${actorName()} (${user.isAnonymous ? "게스트" : "계정"})` : "로그아웃";
+      syncUserUi();
       renderFeed();
       renderRooms();
       renderMessages();
+      syncDmBadges();
     });
+
+    window.saveProfile = async () => {
+      const nick = document.getElementById("profileNick").value.trim();
+      const meta = getProfileMeta();
+      const nextMeta = {
+        nick: nick || meta.nick || "",
+        avatar: profileAvatarDraft || meta.avatar || ""
+      };
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(nextMeta));
+      if (currentUser && nextMeta.nick) {
+        try { await updateProfile(currentUser, { displayName: nextMeta.nick }); } catch {}
+      }
+      syncUserUi();
+      closeProfileModal();
+      showToast("프로필이 저장됐어!");
+    };
 
     window.loginProvider = async (providerName) => {
       authError.textContent = "";
@@ -595,9 +830,7 @@
       try {
         await signInWithPopup(auth, provider);
         closeAuthModal();
-      } catch (e) {
-        authError.textContent = e.message;
-      }
+      } catch (e) { authError.textContent = e.message; }
     };
 
     window.loginEmail = async () => {
@@ -617,7 +850,10 @@
       const pass = document.getElementById("authPass").value;
       try {
         const cred = await createUserWithEmailAndPassword(auth, email, pass);
-        if (nick) await updateProfile(cred.user, { displayName: nick });
+        if (nick) {
+          await updateProfile(cred.user, { displayName: nick });
+          localStorage.setItem(PROFILE_KEY, JSON.stringify({ ...getProfileMeta(), nick }));
+        }
         closeAuthModal();
       } catch (e) { authError.textContent = e.message; }
     };
@@ -627,7 +863,10 @@
       const nick = document.getElementById("authNick").value.trim();
       try {
         const cred = await signInAnonymously(auth);
-        if (nick) await updateProfile(cred.user, { displayName: nick });
+        if (nick) {
+          await updateProfile(cred.user, { displayName: nick });
+          localStorage.setItem(PROFILE_KEY, JSON.stringify({ ...getProfileMeta(), nick }));
+        }
         closeAuthModal();
       } catch (e) { authError.textContent = e.message; }
     };
@@ -653,28 +892,44 @@
       showToast("방 ID가 복사됐어");
     };
     window.resetLocalPrefs = () => {
-      localStorage.removeItem(THEME_KEY);
+      [THEME_KEY, SAVED_KEY, PROFILE_KEY, DM_READ_KEY].forEach(k => localStorage.removeItem(k));
       document.documentElement.setAttribute("data-theme", "light");
+      syncUserUi();
       showToast("로컬 설정 초기화 완료");
     };
 
     // Feed Render
     function renderFeed() {
+      const savedSet = getSavedSet();
+      let items = Array.from(postsCache.values()).sort((a, b) => b.ts - a.ts);
+
+      if (feedTab === "saved") items = items.filter(p => savedSet.has(p.id));
+      if (feedTab === "mine") items = items.filter(p => isOwner(p.uid));
+      if (searchQuery) {
+        items = items.filter(p =>
+          (p.author || "").toLowerCase().includes(searchQuery) ||
+          (p.caption || "").toLowerCase().includes(searchQuery)
+        );
+      }
+
       const feed = document.getElementById("feed");
-      const items = Array.from(postsCache.values()).sort((a, b) => b.ts - a.ts);
       if (!items.length) {
-        feed.innerHTML = `<div class="empty-box">아직 게시물이 없습니다. <strong>만들기</strong>를 눌러 첫 글을 올려봐!</div>`;
+        feed.innerHTML = `<div class="empty-box">조건에 맞는 게시물이 없습니다.</div>`;
         return;
       }
+
       feed.innerHTML = items.map(p => {
         const owner = isOwner(p.uid);
         const liked = currentUser && Array.isArray(p.likes) && p.likes.includes(currentUser.uid);
+        const saved = savedSet.has(p.id);
         const hasImage = Boolean(p.image);
+        const avatarHtml = p.authorAvatar ? `<img src="${p.authorAvatar}" alt="" />` : escapeHtml((p.author || "CG").slice(0, 2));
+
         return `
           <article class="post" id="post-${p.id}">
             <div class="post-header">
               <div class="post-user">
-                <div class="post-avatar">${escapeHtml(p.author.slice(0, 2))}</div>
+                <div class="post-avatar">${avatarHtml}</div>
                 <span>${escapeHtml(p.author)}</span>
               </div>
               <div class="post-menu">
@@ -686,7 +941,7 @@
                 <img src="${p.image}" style="filter:${escapeHtml(p.filter || "none")};" alt="" />
               </div>
             ` : `
-              <div class="post-text-card" ondblclick="toggleLike('${p.id}')">${escapeHtml(p.caption)}</div>
+              <div class="post-text-card" ondblclick="toggleLike('${p.id}')">${formatCaptionWithTags(p.caption)}</div>
             `}
             <div class="post-actions">
               <div class="actions-left">
@@ -700,17 +955,31 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><line x1="22" x2="9.218" y1="3" y2="10.083"/><polygon points="11.698 20.334 22 3.001 2 3.001 9.218 10.084 11.698 20.334"/></svg>
                 </button>
               </div>
+              <button class="action-btn ${saved ? "saved" : ""}" onclick="toggleSave('${p.id}')" title="저장" aria-label="저장">
+                <svg viewBox="0 0 24 24" fill="${saved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
             </div>
             <div class="post-body">
               <div class="likes-count">좋아요 ${(p.likes || []).length}개</div>
-              ${hasImage ? `<div class="caption"><strong>${escapeHtml(p.author)}</strong>${escapeHtml(p.caption)} ${p.edited ? "<small>(수정됨)</small>" : ""}</div>` : ""}
+              ${hasImage ? `<div class="caption"><strong>${escapeHtml(p.author)}</strong>${formatCaptionWithTags(p.caption)} ${p.edited ? "<small>(수정됨)</small>" : ""}</div>` : ""}
               <div class="comments-list">
-                ${(p.comments || []).map((c, idx) => `
-                  <div class="comment-row">
-                    <div><strong>${escapeHtml(c.user)}</strong>${escapeHtml(c.text)}</div>
-                    ${isOwner(c.uid) ? `<span class="comment-actions"><button onclick="editComment('${p.id}', ${idx})">수정</button><button onclick="deleteComment('${p.id}', ${idx})">삭제</button></span>` : ""}
-                  </div>
-                `).join("")}
+                ${(p.comments || []).map((c, idx) => {
+                  const isEditing = editingCommentKey === `${p.id}:${idx}`;
+                  return `
+                    <div class="comment-row">
+                      ${isEditing ? `
+                        <div class="comment-edit-box">
+                          <input class="comment-edit-input" id="edit-comment-${p.id}-${idx}" value="${escapeHtml(c.text)}" />
+                          <button class="submit-link" onclick="saveCommentEdit('${p.id}', ${idx})">저장</button>
+                          <button class="comment-actions" onclick="cancelCommentEdit()">취소</button>
+                        </div>
+                      ` : `
+                        <div><strong>${escapeHtml(c.user)}</strong>${escapeHtml(c.text)} ${c.edited ? "<small>(수정됨)</small>" : ""}</div>
+                        ${isOwner(c.uid) ? `<span class="comment-actions"><button onclick="startCommentEdit('${p.id}', ${idx})">수정</button><button onclick="deleteComment('${p.id}', ${idx})">삭제</button></span>` : ""}
+                      `}
+                    </div>
+                  `;
+                }).join("")}
               </div>
             </div>
             <form class="comment-form" onsubmit="addComment(event, '${p.id}')">
@@ -721,6 +990,7 @@
         `;
       }).join("");
     }
+    window.__rerenderFeed = renderFeed;
 
     onSnapshot(query(postsCol, limit(50)), (snap) => {
       postsCache.clear();
@@ -730,6 +1000,7 @@
           id: d.id,
           uid: data.uid || "",
           author: data.author || "익명",
+          authorAvatar: data.authorAvatar || "",
           image: data.image || "",
           filter: data.filter || "none",
           caption: data.caption || "",
@@ -742,6 +1013,14 @@
       renderFeed();
     });
 
+    window.toggleSave = (id) => {
+      const set = getSavedSet();
+      if (set.has(id)) { set.delete(id); showToast("저장 해제됨"); }
+      else { set.add(id); showToast("게시물 저장됨"); }
+      setSavedSet(set);
+      renderFeed();
+    };
+
     window.submitPost = async () => {
       if (!currentUser) {
         closeUploadModal();
@@ -749,23 +1028,18 @@
         showToast("먼저 로그인해줘!");
         return;
       }
-
       const caption = document.getElementById("captionInput").value.trim();
-      if (!selectedImageData && !caption) {
-        return alert("글이나 사진 중 하나는 입력해줘!");
-      }
+      if (!selectedImageData && !caption) return alert("글이나 사진 중 하나는 입력해줘!");
 
       const btn = document.querySelector("#uploadModal .btn-primary");
       const originalText = btn ? btn.textContent : "게시하기";
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = "올리는 중...";
-      }
+      if (btn) { btn.disabled = true; btn.textContent = "올리는 중..."; }
 
       try {
         await addDoc(postsCol, {
           uid: currentUser.uid,
           author: actorName(),
+          authorAvatar: actorAvatar(),
           image: selectedImageData || "",
           filter: selectedImageData ? selectedFilter : "none",
           caption: caption || "",
@@ -777,13 +1051,9 @@
         closeUploadModal();
         showToast("게시물이 올라갔어!");
       } catch (err) {
-        console.error("게시 실패:", err);
         alert(`게시 실패: ${err.code || err.message}`);
       } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = originalText;
-        }
+        if (btn) { btn.disabled = false; btn.textContent = originalText; }
       }
     };
 
@@ -812,9 +1082,7 @@
       await updateDoc(doc(db, "clonegram_posts", id), { likes: Array.from(set) });
     };
 
-    window.focusComment = (id) => {
-      document.getElementById(`comment-input-${id}`)?.focus();
-    };
+    window.focusComment = (id) => document.getElementById(`comment-input-${id}`)?.focus();
 
     window.sharePost = async (id) => {
       const p = postsCache.get(id);
@@ -822,17 +1090,12 @@
       const url = `${location.origin}${location.pathname}#post-${id}`;
       const shareText = `${p.author}: ${p.caption}\n${url}`;
       if (navigator.share) {
-        try {
-          await navigator.share({ title: "CloneGram 게시물", text: p.caption, url });
-          return;
-        } catch {}
+        try { await navigator.share({ title: "CloneGram 게시물", text: p.caption, url }); return; } catch {}
       }
       try {
         await navigator.clipboard.writeText(shareText);
         showToast("공유 링크와 내용이 복사됐어!");
-      } catch {
-        showToast("복사에 실패했어");
-      }
+      } catch { showToast("복사에 실패했어"); }
     };
 
     window.addComment = async (e, id) => {
@@ -842,21 +1105,31 @@
       const text = input.value.trim();
       if (!text) return;
       const p = postsCache.get(id);
-      const nextComments = [...(p?.comments || []), { uid: currentUser.uid, user: actorName(), text }];
+      const nextComments = [...(p?.comments || []), { uid: currentUser.uid, user: actorName(), text, edited: false }];
       input.value = "";
       await updateDoc(doc(db, "clonegram_posts", id), { comments: nextComments });
     };
 
-    window.editComment = async (postId, idx) => {
+    window.startCommentEdit = (postId, idx) => {
+      editingCommentKey = `${postId}:${idx}`;
+      renderFeed();
+      document.getElementById(`edit-comment-${postId}-${idx}`)?.focus();
+    };
+    window.cancelCommentEdit = () => {
+      editingCommentKey = null;
+      renderFeed();
+    };
+    window.saveCommentEdit = async (postId, idx) => {
       const p = postsCache.get(postId);
       const c = p?.comments?.[idx];
       if (!c || !isOwner(c.uid)) return;
-      const next = prompt("수정할 댓글:", c.text);
-      if (next === null || !next.trim()) return;
-      const nextComments = p.comments.map((item, i) => i === idx ? { ...item, text: next.trim() } : item);
+      const input = document.getElementById(`edit-comment-${postId}-${idx}`);
+      const next = (input?.value || "").trim();
+      if (!next) return;
+      const nextComments = p.comments.map((item, i) => i === idx ? { ...item, text: next, edited: true } : item);
+      editingCommentKey = null;
       await updateDoc(doc(db, "clonegram_posts", postId), { comments: nextComments });
     };
-
     window.deleteComment = async (postId, idx) => {
       const p = postsCache.get(postId);
       const c = p?.comments?.[idx];
@@ -867,13 +1140,20 @@
 
     // DM Rooms & Messages
     function renderRooms() {
-      const rooms = Array.from(roomsCache.values());
-      dmRoomList.innerHTML = rooms.map(r => `
-        <div class="dm-room-row ${r.id === currentRoomId ? "active" : ""}">
-          <button class="dm-room-item" onclick="selectRoom('${r.id}')">${escapeHtml(r.name)}</button>
-          ${isOwner(r.createdBy) ? `<button onclick="deleteDmRoom('${r.id}')" title="삭제">✕</button>` : ""}
-        </div>
-      `).join("");
+      const seenMap = getDmSeenMap();
+      const rooms = Array.from(roomsCache.values()).sort((a, b) => (b.lastMessageAt || 0) - (a.lastMessageAt || 0));
+      dmRoomList.innerHTML = rooms.map(r => {
+        const unread = (r.lastMessageAt || 0) > (seenMap[r.id] || 0) && r.lastSenderUid !== currentUser?.uid;
+        return `
+          <div class="dm-room-row ${r.id === currentRoomId ? "active" : ""}">
+            <button class="dm-room-item" onclick="selectRoom('${r.id}')">
+              <div class="dm-room-title">${escapeHtml(r.name)} ${unread ? "•" : ""}</div>
+              <div class="dm-room-sub">${escapeHtml(r.lastMessageText || "메시지 없음")}</div>
+            </button>
+            ${isOwner(r.createdBy) ? `<button onclick="deleteDmRoom('${r.id}')" title="삭제">✕</button>` : ""}
+          </div>
+        `;
+      }).join("");
     }
 
     function renderMessages() {
@@ -895,22 +1175,28 @@
 
     function subscribeRoom(roomId) {
       currentRoomId = roomId;
+      const room = roomsCache.get(roomId);
+      setDmSeen(roomId, room?.lastMessageAt || Date.now());
+      syncDmBadges();
       renderRooms();
       if (unsubMessages) unsubMessages();
       const msgsCol = collection(db, "clonegram_dm_rooms", roomId, "messages");
       unsubMessages = onSnapshot(query(msgsCol, limit(100)), (snap) => {
         dmCache.clear();
+        let maxTs = 0;
         snap.forEach(d => {
           const data = d.data();
+          const ts = data.createdAt?.toMillis ? data.createdAt.toMillis() : Date.now();
+          if (ts > maxTs) maxTs = ts;
           dmCache.set(d.id, {
-            id: d.id,
-            uid: data.uid || "",
-            user: data.user || "익명",
-            text: data.text || "",
-            edited: Boolean(data.edited),
-            ts: data.createdAt?.toMillis ? data.createdAt.toMillis() : Date.now()
+            id: d.id, uid: data.uid || "", user: data.user || "익명",
+            text: data.text || "", edited: Boolean(data.edited), ts
           });
         });
+        if (document.getElementById("dmModal").classList.contains("open") && maxTs) {
+          setDmSeen(roomId, maxTs);
+          syncDmBadges();
+        }
         renderMessages();
       });
     }
@@ -919,9 +1205,17 @@
       roomsCache.clear();
       snap.forEach(d => {
         const data = d.data();
-        roomsCache.set(d.id, { id: d.id, name: data.name || "대화방", createdBy: data.createdBy || "" });
+        roomsCache.set(d.id, {
+          id: d.id,
+          name: data.name || "대화방",
+          createdBy: data.createdBy || "",
+          lastMessageText: data.lastMessageText || "",
+          lastSenderUid: data.lastSenderUid || "",
+          lastMessageAt: data.lastMessageAt?.toMillis ? data.lastMessageAt.toMillis() : 0
+        });
       });
       renderRooms();
+      syncDmBadges();
       const firstId = roomsCache.keys().next().value;
       if ((!currentRoomId || !roomsCache.has(currentRoomId)) && firstId) {
         subscribeRoom(firstId);
@@ -936,7 +1230,9 @@
       const name = input.value.trim();
       if (!name) return;
       input.value = "";
-      const ref = await addDoc(roomsCol, { name, createdBy: currentUser.uid, createdAt: serverTimestamp() });
+      const ref = await addDoc(roomsCol, {
+        name, createdBy: currentUser.uid, lastMessageText: "", lastSenderUid: "", createdAt: serverTimestamp()
+      });
       subscribeRoom(ref.id);
     };
 
@@ -957,6 +1253,9 @@
       input.value = "";
       const msgsCol = collection(db, "clonegram_dm_rooms", currentRoomId, "messages");
       await addDoc(msgsCol, { uid: currentUser.uid, user: actorName(), text, edited: false, createdAt: serverTimestamp() });
+      await updateDoc(doc(db, "clonegram_dm_rooms", currentRoomId), {
+        lastMessageText: text, lastSenderUid: currentUser.uid, lastMessageAt: serverTimestamp()
+      });
     });
 
     window.editDm = async (id) => {
